@@ -1,11 +1,8 @@
-import os
-from backend import run_travel_agent
-os.environ["LANGSMITH_TRACING"] = "false"
-os.environ["LANGCHAIN_TRACING_V2"] = "false"
+import asyncio
+# from mcp_client_test import get_all_tools, tavily_mcp_search
+from mcp_client import get_all_tools
 
 
-user_input= input("Enter your travel query: ")
 
-response= run_travel_agent(user_input=user_input, thread_id="test_user")
-
-print(response["answer"])
+if __name__ == "__main__":
+    asyncio.run(get_all_tools())
